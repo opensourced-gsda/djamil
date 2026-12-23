@@ -39,7 +39,7 @@ npx eas-cli@latest build --profile preview --platform android   # APK à install
 
 ## Déploiement GitHub et mises à jour OTA
 
-Les branches `dev`, `staging` et `prod` lancent automatiquement les vérifications CI. Chaque push sur ces branches publie une mise à jour OTA avec EAS Update pour les applications déjà installées. Les mises à jour OTA ne remplacent pas une publication sur les stores : les changements natifs nécessitent un nouveau build EAS.
+Les branches `dev`, `staging` et `prod` lancent automatiquement les vérifications CI. Chaque push sur ces branches publie une mise à jour OTA avec EAS Update pour les applications déjà installées. Le workflow **EAS Update** peut aussi être lancé manuellement depuis GitHub Actions. Les mises à jour OTA ne remplacent pas une publication sur les stores : les changements natifs nécessitent un nouveau build EAS.
 
 Après avoir créé le dépôt GitHub et lié le projet à EAS, créer les branches depuis la branche par défaut, puis promouvoir les changements par PR (`dev` → `staging` → `prod`) :
 
