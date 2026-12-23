@@ -1,0 +1,39 @@
+name: EAS Update
+
+on:
+  push:
+    branches: [dev, staging, prod]
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Publish update
+        env:
+          BRANCH: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          case "$BRANCH" in
+            dev) EAS_ENVIRONMENT=development ;;
+            staging) EAS_ENVIRONMENT=preview ;;
+            prod) EAS_ENVIRONMENT=production ;;
+            *)
+              echo "Unsupported deployment branch: $BRANCH"
+              exit 1
+              ;;
+          esac
+          eas update --branch "$BRANCH" --environment "$EAS_ENVIRONMENT" \
+            --message "GitHub $COMMIT_SHA" --non-interactive

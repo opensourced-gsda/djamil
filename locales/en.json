@@ -1,0 +1,4 @@
+{
+  "CFBundleDisplayName": "Djamil",
+  "NSLocationWhenInUseUsageDescription": "Djamil uses your location, only on your phone, to compute prayer times and the Qibla direction. It is never sent to any server."
+}
