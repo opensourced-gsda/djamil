@@ -3,6 +3,7 @@ name: EAS Update
 on:
   push:
     branches: [dev, staging, prod]
+  workflow_dispatch:
 
 permissions:
   contents: read

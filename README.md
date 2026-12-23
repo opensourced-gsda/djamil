@@ -39,7 +39,7 @@ npx eas-cli@latest build --profile preview --platform android   # APK à install
 
 ## Déploiement GitHub et mises à jour OTA
 
-Les branches `dev`, `staging` et `prod` lancent automatiquement les vérifications CI. Chaque push sur ces branches publie une mise à jour OTA avec EAS Update pour les applications déjà installées. Les mises à jour OTA ne remplacent pas une publication sur les stores : les changements natifs nécessitent un nouveau build EAS.
+Les branches `dev`, `staging` et `prod` lancent automatiquement les vérifications CI. Chaque push sur ces branches publie une mise à jour OTA avec EAS Update pour les applications déjà installées. Le workflow **EAS Update** peut aussi être lancé manuellement depuis GitHub Actions. Les mises à jour OTA ne remplacent pas une publication sur les stores : les changements natifs nécessitent un nouveau build EAS.
 
 Après avoir créé le dépôt GitHub et lié le projet à EAS, créer les branches depuis la branche par défaut, puis promouvoir les changements par PR (`dev` → `staging` → `prod`) :
 
@@ -71,6 +71,8 @@ npx eas-cli@latest channel:edit prod --branch prod
 ```
 
 Le workflow manuel **EAS build** permet de créer un build de développement, staging ou production sur les serveurs Expo. Les builds staging sont des APK internes ; les builds production Android sont des App Bundles. Le workflow OTA publie automatiquement sur la branche EAS correspondante. Un appareil ne reçoit ces mises à jour qu’après installation d’un build configuré avec le canal correspondant.
+
+Chaque PR vers `staging` déclenche aussi un build Android APK avec le profil EAS `staging`. Le workflow attend la fin du build ; le lien de téléchargement apparaît dans les logs EAS du job GitHub. Les PR provenant d’un fork sont ignorées pour ne pas exposer le secret Expo.
 
 ## Publier sur les stores
 
