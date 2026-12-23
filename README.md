@@ -72,6 +72,8 @@ npx eas-cli@latest channel:edit prod --branch prod
 
 Le workflow manuel **EAS build** permet de créer un build de développement, staging ou production sur les serveurs Expo. Les builds staging sont des APK internes ; les builds production Android sont des App Bundles. Le workflow OTA publie automatiquement sur la branche EAS correspondante. Un appareil ne reçoit ces mises à jour qu’après installation d’un build configuré avec le canal correspondant.
 
+Chaque PR vers `staging` déclenche aussi un build Android APK avec le profil EAS `staging`. Le workflow attend la fin du build ; le lien de téléchargement apparaît dans les logs EAS du job GitHub. Les PR provenant d’un fork sont ignorées pour ne pas exposer le secret Expo.
+
 ## Publier sur les stores
 
 Tout est prêt dans le dossier [`store/`](store/) :
